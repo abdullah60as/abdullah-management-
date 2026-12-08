@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>مكتب عبدالله | مدير الأعمال</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#26364c;--txt:#eef4fb;--muted:#9aabc0;--accent:#6ee7b7;--blue:#8bbcff;--red:#ff8f8f;--gold:#f5cf79}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0d1727,#09111d 60%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#0b1422ed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:auto}.brand{display:flex;gap:11px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#6ee7b7,#60a5fa);display:grid;place-items:center;color:#092032;font-weight:900;font-size:22px}.brand h1{font-size:18px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.date{color:var(--muted);font-size:12px;text-align:left}
+nav{display:flex;gap:7px;overflow:auto;max-width:1100px;margin:17px auto 0;padding-bottom:2px}nav button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 13px;border-radius:12px}nav button.active{background:var(--accent);border-color:var(--accent);color:#08251d;font-weight:800}
+main{max-width:1100px;margin:20px auto;padding:0 16px 45px}.view{display:none}.view.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:10px 0 17px}.heading h2{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{background:linear-gradient(145deg,var(--panel),#101a29);border:1px solid var(--line);border-radius:18px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:8px}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:14px}.panel h3{font-size:16px;margin:0 0 13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{font-size:14px}.pill{font-size:11px;border-radius:99px;padding:4px 9px;background:#20364a;color:var(--blue)}.pill.done{background:#143b32;color:var(--accent)}.pill.late{background:#42252b;color:var(--red)}
+.btn{border:0;border-radius:12px;background:var(--accent);color:#08251d;font-weight:800;padding:10px 14px}.btn.secondary{background:#23364d;color:var(--txt);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:#49252c;color:#ffd9dc}.actions{display:flex;gap:8px;flex-wrap:wrap}
+input,textarea,select{width:100%;background:#0b1524;border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:11px;outline:none}textarea{min-height:90px;resize:vertical}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .full{grid-column:1/-1}
+.list{display:grid;gap:9px}.entry{background:#101b2a;border:1px solid var(--line);border-radius:14px;padding:13px}.entry p{margin:6px 0;color:var(--muted);font-size:13px;white-space:pre-wrap}.empty{color:var(--muted);text-align:center;padding:24px 8px;border:1px dashed var(--line);border-radius:14px}
+.chatbox{height:340px;overflow:auto;background:#0b1524;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}.bubble{padding:11px 13px;border-radius:14px;max-width:90%;font-size:14px;line-height:1.7;white-space:pre-wrap}.bot{background:#1a2a3e;align-self:flex-start}.user{background:#164335;align-self:flex-end}.chatinput{display:flex;gap:8px;margin-top:10px}.chatinput input{flex:1}
+.notice{border:1px solid #5b4a25;background:#2b2518;color:#f7dfaa;border-radius:14px;padding:12px;font-size:13px;line-height:1.7;margin-bottom:13px}
+footer{text-align:center;color:#71839a;font-size:11px;padding:15px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.heading h2{font-size:20px}.date{display:none}}
+@media(min-width:761px){main{padding-left:22px;padding-right:22px}}
+</style>
+  <meta name="theme-color" content="#101827">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="مكتب عبدالله">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><div class="logo">م</div><div><h1>مكتب عبدالله</h1><p>مدير أعمالك ومساعدك الإداري</p></div></div><div class="date" id="today"></div></div>
+ <nav id="nav">
+  <button class="active" data-tab="home">الرئيسية</button><button data-tab="tasks">المهام</button><button data-tab="projects">المشاريع والعملاء</button><button data-tab="goals">الأهداف</button><button data-tab="money">المالية</button><button data-tab="calendar">المواعيد</button><button data-tab="assistant">المدير الذكي</button><button data-tab="settings">الإعدادات والنسخ</button>
+ </nav>
+</header>
+<main>
+<section class="view active" id="home">
+ <div class="heading"><div><h2>صباح الإنجاز 👋</h2><div class="sub">دي غرفة القيادة الخاصة بيك. ابدأ من الأهم، مش من الأكثر إزعاجًا.</div></div><button class="btn" onclick="quickTask()">+ مهمة جديدة</button></div>
+ <div class="grid">
+  <div class="card stat"><small>مهام مفتوحة</small><strong id="sTasks">0</strong><span>تحتاج متابعة</span></div>
+  <div class="card stat"><small>مشاريع نشطة</small><strong id="sProjects">0</strong><span>قيد التنفيذ</span></div>
+  <div class="card stat"><small>دخل مسجل</small><strong id="sIncome">0</strong><span>جنيه مصري</span></div>
+  <div class="card stat"><small>مصروفات مسجلة</small><strong id="sExpense">0</strong><span>جنيه مصري</span></div>
+ </div>
+ <div class="layout">
+  <div class="panel"><div class="row"><h3>الأولوية المقترحة</h3><span class="pill">مراجعة المدير</span></div><div id="priority"></div></div>
+  <div class="panel"><h3>ملخص المكتب</h3><div id="summary" class="tiny" style="line-height:2"></div><div class="actions" style="margin-top:12px"><button class="btn secondary" onclick="go('assistant')">تحدث مع المدير</button><button class="btn ghost" onclick="weeklyReport()">تقرير الأسبوع</button></div></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><h3>آخر المهام</h3><div id="recentTasks"></div></div>
+</section>
+<section class="view" id="tasks">
+ <div class="heading"><div><h2>إدارة المهام</h2><div class="sub">سجل المطلوب، حدّد موعده، وتابع تنفيذه.</div></div><button class="btn" onclick="quickTask()">+ إضافة مهمة</button></div>
+ <div class="panel"><div class="formgrid">
+  <div class="full"><label>اسم المهمة</label><input id="taskTitle" placeholder="مثال: مراجعة محاضرة المحاسبة"></div>
+  <div><label>التصنيف</label><select id="taskCat"><option>شخصي</option><option>المعهد</option><option>البرمجة والعمل</option><option>الأسرة</option><option>مالي</option></select></div>
+  <div><label>الأولوية</label><select id="taskPriority"><option value="عالية">عالية</option><option value="متوسطة" selected>متوسطة</option><option value="منخفضة">منخفضة</option></select></div>
+  <div><label>موعد التسليم</label><input type="date" id="taskDate"></div><div><label>ملاحظات</label><input id="taskNote" placeholder="تفاصيل اختيارية"></div>
+ </div><button class="btn" style="margin-top:12px" onclick="addTask()">حفظ المهمة</button></div>
+ <div class="list" id="taskList" style="margin-top:14px"></div>
+</section>
+<section class="view" id="projects">
+ <div class="heading"><div><h2>المشاريع والعملاء</h2><div class="sub">ملف لكل مشروع، حالته، العميل، وقيمته.</div></div></div>
+ <div class="panel"><div class="formgrid">
+  <div><label>اسم المشروع</label><input id="projectName" placeholder="مثال: نظام الرفاعي"></div><div><label>العميل</label><input id="projectClient" placeholder="اسم العميل أو تجريبي"></div>
+  <div><label>الحالة</label><select id="projectStatus"><option>فكرة</option><option>قيد التنفيذ</option><option>جاهز للبيع</option><option>تم التسليم</option><option>متوقف</option></select></div><div><label>القيمة المتوقعة بالجنيه</label><input type="number" id="projectValue" min="0" placeholder="0"></div>
+  <div class="full"><label>الخطوة القادمة / ملاحظات</label><input id="projectNext" placeholder="ما الذي يجب عمله بعد ذلك؟"></div>
+ </div><button class="btn" style="margin-top:12px" onclick="addProject()">إضافة للمحفظة</button></div>
+ <div class="list" id="projectList" style="margin-top:14px"></div>
+</section>
+
+<section class="view" id="goals">
+ <div class="heading"><div><h2>أهدافك وخطتك</h2><div class="sub">حوّل طموحاتك الكبيرة إلى أهداف واضحة، وتابع تقدمك خطوة بخطوة.</div></div></div>
+ <div class="panel"><div class="formgrid">
+  <div class="full"><label>اسم الهدف</label><input id="goalTitle" placeholder="مثال: الحصول على أول عميل مدفوع"></div>
+  <div><label>مجال الهدف</label><select id="goalCat"><option>العمل والدخل</option><option>التعلم والبرمجة</option><option>المعهد والدراسة</option><option>المال والاستقرار</option><option>الأسرة والحياة</option><option>الصحة والعبادة</option><option>هدف شخصي</option></select></div>
+  <div><label>الموعد المستهدف</label><input type="date" id="goalDate"></div>
+  <div class="full"><label>لماذا هذا الهدف مهم؟</label><input id="goalWhy" placeholder="الدافع أو النتيجة التي تريد الوصول إليها"></div>
+  <div class="full"><label>أول خطوة عملية</label><input id="goalStep" placeholder="ما أول خطوة قابلة للتنفيذ؟"></div>
+ </div><button class="btn" style="margin-top:12px" onclick="addGoal()">إضافة الهدف</button></div>
+ <div class="panel" style="margin-top:14px"><div class="row"><h3>ملخص الأهداف</h3><span class="pill" id="goalCount">0 أهداف</span></div><div id="goalList" class="list"></div></div>
+</section>
+
+<section class="view" id="money">
+ <div class="heading"><div><h2>الإدارة المالية</h2><div class="sub">سجّل الحركة المالية لتعرف أين يقف وضعك.</div></div></div>
+ <div class="notice">افصل بين فلوسك الشخصية وفلوس الأسرة أو المطعم. لا تسجل الديون العائلية كأنها ديونك الشخصية إلا لو أنت المسؤول عنها فعلًا.</div>
+ <div class="grid">
+  <div class="card stat"><small>إجمالي الدخل</small><strong id="mIncome">0</strong><span>جنيه</span></div>
+  <div class="card stat"><small>إجمالي المصروفات</small><strong id="mExpense">0</strong><span>جنيه</span></div>
+  <div class="card stat"><small>الصافي المسجل</small><strong id="mNet">0</strong><span>دخل ناقص مصروف</span></div>
+  <div class="card stat"><small>عدد الحركات</small><strong id="mCount">0</strong><span>حركة مالية</span></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><div class="formgrid">
+  <div><label>نوع الحركة</label><select id="moneyType"><option value="in">دخل</option><option value="out">مصروف</option></select></div><div><label>المبلغ بالجنيه</label><input type="number" id="moneyAmount" min="1" placeholder="مثال: 500"></div>
+  <div><label>التصنيف</label><select id="moneyCat"><option>راتب</option><option>عمل حر</option><option>مواصلات</option><option>معهد</option><option>طعام</option><option>أسرة</option><option>أخرى</option></select></div><div><label>التاريخ</label><input type="date" id="moneyDate"></div>
+  <div class="full"><label>الوصف</label><input id="moneyNote" placeholder="تفاصيل الحركة"></div>
+ </div><button class="btn" style="margin-top:12px" onclick="addMoney()">تسجيل الحركة</button></div>
+ <div class="list" id="moneyList" style="margin-top:14px"></div>
+</section>
+<section class="view" id="calendar">
+ <div class="heading"><div><h2>المواعيد والمتابعة</h2><div class="sub">مواعيد المعهد والشغل والتسليمات والمناسبات.</div></div></div>
+ <div class="panel"><div class="formgrid"><div><label>عنوان الموعد</label><input id="eventTitle" placeholder="محاضرة / تسليم مشروع"></div><div><label>التاريخ</label><input type="date" id="eventDate"></div><div><label>الوقت</label><input type="time" id="eventTime"></div><div><label>ملاحظات</label><input id="eventNote" placeholder="مكان أو تفاصيل"></div></div><button class="btn" style="margin-top:12px" onclick="addEvent()">حفظ الموعد</button></div>
+ <div class="list" id="eventList" style="margin-top:14px"></div>
+ <p class="tiny">ملاحظة: التنبيهات داخل التطبيق تظهر عند فتحه. إشعارات الهاتف بالخلفية تحتاج إضافة إعدادات تثبيت/إشعارات في مرحلة لاحقة.</p>
+</section>
+<section class="view" id="assistant">
+ <div class="heading"><div><h2>المدير الذكي</h2><div class="sub">مساعد إداري أولي يراجع بيانات مكتبك ويقترح الخطوة التالية.</div></div></div>
+ <div class="notice">المساعد الحالي يعمل بقواعد محلية دون اتصال بذكاء اصطناعي خارجي. ربط نموذج AI حقيقي يحتاج خادمًا آمنًا ومفتاح API لا يوضع داخل التطبيق.</div>
+ <div class="chatbox" id="chat"><div class="bubble bot">أهلًا بك. أنا مساعدك الإداري داخل مكتبك. أقدر أراجع المهام والمشاريع والحسابات المسجلة هنا، وأساعدك ترتب أولوياتك. جرّب: «راجع وضعي» أو «إيه أهم حاجة أعملها؟»</div></div>
+ <div class="chatinput"><input id="chatInput" placeholder="اكتب طلبك للمدير..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">إرسال</button></div>
+ <div class="actions" style="margin-top:10px"><button class="btn ghost" onclick="askQuick('راجع وضعي')">راجع وضعي</button><button class="btn ghost" onclick="askQuick('إيه أهم حاجة أعملها؟')">حدد الأولوية</button><button class="btn ghost" onclick="weeklyReport()">تقرير أسبوعي</button></div>
+</section>
+<section class="view" id="settings">
+ <div class="heading"><div><h2>الإعدادات والنسخ الاحتياطي</h2><div class="sub">بياناتك محفوظة على هذا المتصفح في هذا الجهاز.</div></div></div>
+ <div class="notice">مهم: التخزين محلي على الجهاز. لو مسحت بيانات المتصفح أو فقدت الهاتف قد تفقد بياناتك. اعمل نسخة احتياطية بانتظام واحفظها في مكان آمن.</div>
+ <div class="panel"><h3>نسخة احتياطية</h3><p class="tiny">تصدير كل المهام والمشاريع والحركات المالية والمواعيد وسجل المحادثة.</p><div class="actions"><button class="btn" onclick="backup()">تنزيل نسخة JSON</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">استعادة نسخة</button><input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restoreBackup(event)"></div></div>
+ <div class="panel" style="margin-top:14px"><h3>معلومات المكتب</h3><label>اسم صاحب المكتب</label><input id="ownerName" value="عبدالله" onchange="saveOwner()"><label>ملاحظات ثابتة للمدير</label><textarea id="profileNotes" placeholder="اكتب معلومات تريد أن تظهر للمساعد الإداري..."></textarea><button class="btn" style="margin-top:10px" onclick="saveProfile()">حفظ المعلومات</button></div>
+ <div class="panel" style="margin-top:14px"><h3>مسح بيانات التطبيق</h3><p class="tiny">لا تستخدم هذا الخيار إلا بعد حفظ نسخة احتياطية.</p><button class="btn danger" onclick="clearAll()">مسح كل البيانات</button></div>
+</section>
+<footer>مكتب عبدالله • إصدار أولي تجريبي • بياناتك محلية على هذا الجهاز</footer>
+</main>
+<script>
+const KEY='abdullah_office_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"tasks":[],"projects":[],"goals":[],"money":[],"events":[],"chat":[],"profile":{}}');
+db.goals = db.goals || [];
+// اقتراحات أهداف أولية مستخرجة من ظروف عبدالله وأولوياته الحالية.
+// تُضاف مرة واحدة فقط إذا لم تكن هناك أهداف مسجلة، ويمكن تعديلها أو حذفها.
+if(db.goals.length===0){
+ db.goals=[
+  {id:910001,title:'الحصول على أول عميل فريلانس مدفوع',cat:'العمل والدخل',date:'',why:'تحويل مهارات تصميم المواقع وأنظمة المطاعم إلى دخل مستقل.',step:'تجهيز 3 نماذج أعمال وكتابة خدمة واضحة على مستقل.',progress:0,done:false},
+  {id:910002,title:'تعلم البرمجة وفهم الكود بنفسي',cat:'التعلم والبرمجة',date:'',why:'الانتقال من الاعتماد الكامل على الذكاء الاصطناعي إلى بناء وتطوير المشاريع بفهم حقيقي.',step:'إكمال أساسيات HTML ثم CSS والبدء في JavaScript بالتطبيق.',progress:0,done:false},
+  {id:910003,title:'النجاح في المعهد والاستمرار في إدارة الأعمال',cat:'المعهد والدراسة',date:'',why:'الحفاظ على مسار الدراسة وبناء أساس قوي في الإدارة والمحاسبة.',step:'حصر المواد والمحاضرات المتأخرة وتجهيز خطة مذاكرة واقعية.',progress:0,done:false},
+  {id:910004,title:'شراء لابتوب مناسب للتعلم والعمل',cat:'المال والاستقرار',date:'',why:'امتلاك جهاز يساعد على البرمجة وتنفيذ مشاريع العملاء بشكل أفضل.',step:'تحديد مواصفات اقتصادية مناسبة والبدء في ادخار مبلغ مخصص.',progress:0,done:false},
+  {id:910005,title:'بناء دخل مستقل ومستقر',cat:'العمل والدخل',date:'',why:'تقليل الاعتماد على دخل الوظيفة وخلق مصدر دخل قابل للنمو.',step:'تسجيل أول دخل من عميل ثم متابعة الإيرادات والمصروفات شهريًا.',progress:0,done:false},
+  {id:910006,title:'دراسة تأسيس مشروع خاص في المستقبل',cat:'العمل والدخل',date:'',why:'الاقتراب تدريجيًا من حلم امتلاك مشروع أو مصنع، مثل مشروع الجوارب.',step:'إعداد دراسة مبسطة للتكاليف والسوق والتشغيل دون استعجال الاستثمار.',progress:0,done:false},
+  {id:910007,title:'تحسين الاستقرار المالي ومساندة الأسرة',cat:'الأسرة والحياة',date:'',why:'مساعدة الأسرة بقدر الاستطاعة مع الحفاظ على احتياجاتك الأساسية ودراستك.',step:'ترتيب الدخل حسب الأولويات: الأساسيات والمواصلات والدراسة ثم الالتزامات.',progress:0,done:false}
+ ];
+ localStorage.setItem(KEY,JSON.stringify(db));
+}
+const $=id=>document.getElementById(id);
+const today=new Date(); const iso=d=>{let x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+$('today').textContent=today.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+['taskDate','moneyDate','eventDate'].forEach(id=>$(id).value=iso(today));
+let goalDefault=new Date(today);goalDefault.setDate(goalDefault.getDate()+90);$('goalDate').value=iso(goalDefault);
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(tab){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'})}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab)});
+function addTask(){let title=$('taskTitle').value.trim();if(!title)return alert('اكتب اسم المهمة أولًا');db.tasks.unshift({id:Date.now(),title,cat:$('taskCat').value,priority:$('taskPriority').value,date:$('taskDate').value,note:$('taskNote').value,done:false,created:Date.now()});['taskTitle','taskNote'].forEach(x=>$(x).value='');save()}
+function quickTask(){go('tasks');$('taskTitle').focus()}
+function toggleTask(id){let t=db.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function del(type,id){if(!confirm('متأكد من حذف هذا السجل؟'))return;db[type]=db[type].filter(x=>x.id!==id);save()}
+function addProject(){let name=$('projectName').value.trim();if(!name)return alert('اكتب اسم المشروع');db.projects.unshift({id:Date.now(),name,client:$('projectClient').value,status:$('projectStatus').value,value:+$('projectValue').value||0,next:$('projectNext').value});['projectName','projectClient','projectValue','projectNext'].forEach(x=>$(x).value='');save()}
+function addGoal(){let title=$('goalTitle').value.trim();if(!title)return alert('اكتب اسم الهدف أولًا');db.goals.unshift({id:Date.now(),title,cat:$('goalCat').value,date:$('goalDate').value,why:$('goalWhy').value,step:$('goalStep').value,progress:0,done:false});['goalTitle','goalWhy','goalStep'].forEach(x=>$(x).value='');save()}
+function updateGoal(id,field,value){let g=db.goals.find(x=>x.id===id);if(g){g[field]=value;if(field==='done'&&value)g.progress=100;if(field==='done'&&!value&&g.progress===100)g.progress=0;save()}}
+function addMoney(){let amount=+$('moneyAmount').value;if(amount<=0)return alert('أدخل مبلغًا صحيحًا');db.money.unshift({id:Date.now(),type:$('moneyType').value,amount,cat:$('moneyCat').value,date:$('moneyDate').value,note:$('moneyNote').value});$('moneyAmount').value='';$('moneyNote').value='';save()}
+function addEvent(){let title=$('eventTitle').value.trim();if(!title)return alert('اكتب عنوان الموعد');db.events.unshift({id:Date.now(),title,date:$('eventDate').value,time:$('eventTime').value,note:$('eventNote').value});$('eventTitle').value='';$('eventNote').value='';save()}
+function fmt(n){return (n||0).toLocaleString('en-US')}
+function render(){
+ const open=db.tasks.filter(t=>!t.done),inc=db.money.filter(x=>x.type==='in').reduce((a,x)=>a+x.amount,0),out=db.money.filter(x=>x.type==='out').reduce((a,x)=>a+x.amount,0);
+ $('sTasks').textContent=open.length;$('sProjects').textContent=db.projects.filter(p=>!['تم التسليم','متوقف'].includes(p.status)).length;$('sIncome').textContent=fmt(inc);$('sExpense').textContent=fmt(out);
+ $('mIncome').textContent=fmt(inc);$('mExpense').textContent=fmt(out);$('mNet').textContent=fmt(inc-out);$('mCount').textContent=db.money.length;
+ let urgent=[...open].sort((a,b)=>({عالية:0,متوسطة:1,منخفضة:2}[a.priority]-({عالية:0,متوسطة:1,منخفضة:2}[b.priority]))||(a.date||'9999').localeCompare(b.date||'9999'));
+ $('priority').innerHTML=urgent.length?`<div class="item"><strong>${esc(urgent[0].title)}</strong><div class="tiny">${esc(urgent[0].cat)} • أولوية ${esc(urgent[0].priority)} • ${urgent[0].date||'دون موعد'}</div></div><p class="tiny">ابدأ بهذه المهمة إذا كانت ما زالت أهم شيء في يومك. راجع موعدها وظروفك قبل الالتزام.</p>`:'<div class="empty">لا توجد مهام مفتوحة. أضف مهمة أو استمتع بإنجازك.</div>';
+ $('summary').innerHTML=`المهام المكتملة: <b>${db.tasks.filter(t=>t.done).length}</b><br>المشاريع المسجلة: <b>${db.projects.length}</b><br>الأهداف النشطة: <b>${db.goals.filter(g=>!g.done).length}</b><br>المواعيد المسجلة: <b>${db.events.length}</b><br>صافي الحركات المالية: <b>${fmt(inc-out)} جنيه</b>`;
+ $('recentTasks').innerHTML=db.tasks.length?db.tasks.slice(0,5).map(taskHTML).join(''):'<div class="empty">لسه مفيش مهام مسجلة.</div>';
+ $('taskList').innerHTML=db.tasks.length?db.tasks.map(taskHTML).join(''):'<div class="empty">أضف أول مهمة لمكتبك.</div>';
+ $('projectList').innerHTML=db.projects.length?db.projects.map(p=>`<div class="entry"><div class="row"><strong>${esc(p.name)}</strong><span class="pill">${esc(p.status)}</span></div><p>العميل: ${esc(p.client||'غير محدد')} • القيمة المتوقعة: ${fmt(p.value)} جنيه</p><p>الخطوة القادمة: ${esc(p.next||'لم تحدد بعد')}</p><button class="btn ghost" onclick="del('projects',${p.id})">حذف</button></div>`).join(''):'<div class="empty">سجل مشاريعك الحالية، ومنها نظام الرفاعي ومشاريع المواقع.</div>';
+ $('goalCount').textContent=db.goals.length+' أهداف';
+ $('goalList').innerHTML=db.goals.length?db.goals.map(g=>`<div class="entry"><div class="row"><strong>${esc(g.title)}</strong><span class="pill ${g.done?'done':''}">${g.done?'مكتمل':esc(g.cat)}</span></div><p>${g.date?'الموعد المستهدف: '+esc(g.date):'لم تحدد موعدًا'}${g.why?' • السبب: '+esc(g.why):''}</p><p>الخطوة التالية: ${esc(g.step||'لم تحدد بعد')}</p><label>نسبة التقدم: <b>${g.progress||0}%</b></label><input type="range" min="0" max="100" step="5" value="${g.progress||0}" onchange="updateGoal(${g.id},'progress',+this.value)" ${g.done?'disabled':''}><div class="actions" style="margin-top:9px"><button class="btn secondary" onclick="updateGoal(${g.id},'done',${!g.done})">${g.done?'إعادة فتح الهدف':'تحديد كمكتمل'}</button><button class="btn ghost" onclick="del('goals',${g.id})">حذف</button></div></div>`).join(''):'<div class="empty">لسه مفيش أهداف مسجلة. اكتب أهدافك الكبيرة، وبعدها قسّم كل هدف لخطوات.</div>';
+ $('moneyList').innerHTML=db.money.length?db.money.map(m=>`<div class="entry"><div class="row"><strong>${m.type==='in'?'دخل':'مصروف'} • ${fmt(m.amount)} جنيه</strong><span class="pill">${esc(m.cat)}</span></div><p>${esc(m.date)} • ${esc(m.note||'بدون وصف')}</p><button class="btn ghost" onclick="del('money',${m.id})">حذف</button></div>`).join(''):'<div class="empty">سجل أول حركة مالية.</div>';
+ $('eventList').innerHTML=db.events.length?db.events.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>`<div class="entry"><strong>${esc(e.title)}</strong><p>${esc(e.date)} ${esc(e.time||'')} • ${esc(e.note||'')}</p><button class="btn ghost" onclick="del('events',${e.id})">حذف</button></div>`).join(''):'<div class="empty">لا توجد مواعيد مسجلة.</div>';
+}
+function taskHTML(t){let late=t.date&&t.date<iso(today)&&!t.done;return `<div class="entry"><div class="row"><strong style="${t.done?'text-decoration:line-through;color:#91a49f':''}">${esc(t.title)}</strong><span class="pill ${t.done?'done':late?'late':''}">${t.done?'مكتملة':late?'متأخرة':esc(t.priority)}</span></div><p>${esc(t.cat)} • ${esc(t.date||'دون موعد')} ${t.note?'• '+esc(t.note):''}</p><div class="actions"><button class="btn secondary" onclick="toggleTask(${t.id})">${t.done?'إعادة فتح':'إنجاز المهمة'}</button><button class="btn ghost" onclick="del('tasks',${t.id})">حذف</button></div></div>`}
+function assistantReply(q){
+ let open=db.tasks.filter(t=>!t.done),late=open.filter(t=>t.date&&t.date<iso(today)),urgent=open.filter(t=>t.priority==='عالية'),inc=db.money.filter(x=>x.type==='in').reduce((a,x)=>a+x.amount,0),out=db.money.filter(x=>x.type==='out').reduce((a,x)=>a+x.amount,0);
+ if(/راجع|وضعي|ملخص|تقرير/.test(q))return `مراجعة مكتبك:\n• مهام مفتوحة: ${open.length}\n• مهام متأخرة: ${late.length}\n• مهام أولوية عالية: ${urgent.length}\n• مشاريع مسجلة: ${db.projects.length}\n• دخل مسجل: ${fmt(inc)} جنيه\n• مصروفات مسجلة: ${fmt(out)} جنيه\n• صافي الحركات: ${fmt(inc-out)} جنيه\n\nتنبيه: الأرقام تعكس ما سجلته داخل البرنامج فقط، وليست بالضرورة وضعك المالي الكامل.`;
+ if(/أهم|أولوية|أعمل|ابدأ/.test(q)){let t=[...open].sort((a,b)=>({عالية:0,متوسطة:1,منخفضة:2}[a.priority]-({عالية:0,متوسطة:1,منخفضة:2}[b.priority]))||(a.date||'9999').localeCompare(b.date||'9999'))[0];return t?`اقتراحي الحالي: ابدأ بمهمة «${t.title}».\nالسبب: أولويتها ${t.priority}${t.date?' وموعدها '+t.date:''}.\nقبل البدء، تأكد أنها لا تتعارض مع شغلك أو المعهد أو احتياجك للنوم. لو فيه ظرف أهم، غيّر الأولوية.`:'مفيش مهام مفتوحة مسجلة. أضف المهام الحقيقية الأول، وبعدها أقدر أرتبها.'}
+ if(/مشروع|عميل|بيع/.test(q))return db.projects.length?'المشاريع المسجلة:\n'+db.projects.map(p=>`• ${p.name}: ${p.status} — الخطوة التالية: ${p.next||'غير محددة'}`).join('\n'):'لسه مفيش مشاريع مسجلة. أضف مشاريعك وحالة كل مشروع.';
+ if(/فلوس|مال|دخل|مصروف/.test(q))return `حسب الحركات المسجلة: الدخل ${fmt(inc)} جنيه، المصروفات ${fmt(out)} جنيه، والصافي ${fmt(inc-out)} جنيه.\nسجّل الحركات الناقصة قبل اتخاذ قرار مالي.`;
+ return 'أنا أقدر حاليًا أراجع بيانات المكتب المسجلة وأرتب المهام وأطلع ملخصات. جرّب «راجع وضعي» أو «إيه أهم حاجة أعملها؟» أو أضف مهامك ومشاريعك أولًا.\n\nملاحظة: هذه نسخة أولى بمساعد محلي ذي قواعد، وليست نموذج ذكاء اصطناعي متصلًا بعد.';
+}
+function addBubble(text,cls){let d=document.createElement('div');d.className='bubble '+cls;d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
+function sendChat(){let q=$('chatInput').value.trim();if(!q)return;$('chatInput').value='';addBubble(q,'user');let a=assistantReply(q);db.chat.push({q,a,date:Date.now()});save();addBubble(a,'bot')}
+function askQuick(q){go('assistant');addBubble(q,'user');addBubble(assistantReply(q),'bot')}
+function weeklyReport(){let d=assistantReply('راجع وضعي');alert('تقرير المكتب\n\n'+d)}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='abdullah-office-backup-'+iso(today)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.projects||!x.money||!x.events)throw Error();x.goals=x.goals||[];if(!confirm('سيتم استبدال البيانات الحالية بمحتوى النسخة. هل تريد المتابعة؟'))return;db=x;save();alert('تمت استعادة النسخة.')}catch(_){alert('ملف النسخة غير صالح أو غير متوافق.')}};r.readAsText(f);e.target.value=''}
+function saveOwner(){db.profile.owner=$('ownerName').value;save()}
+function saveProfile(){db.profile.owner=$('ownerName').value;db.profile.notes=$('profileNotes').value;save();alert('تم حفظ معلومات المكتب')}
+function clearAll(){if(!confirm('تحذير: سيتم حذف كل البيانات نهائيًا من هذا المتصفح. هل أنت متأكد؟'))return;localStorage.removeItem(KEY);location.reload()}
+$('ownerName').value=db.profile.owner||'عبدالله';$('profileNotes').value=db.profile.notes||'';
+render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+      console.error("تعذر تسجيل Service Worker:", error);
+    });
+  });
+}
+</script>
+
+</body></html>
