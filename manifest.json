@@ -2,13 +2,13 @@
   "id": "./",
   "name": "مكتب عبدالله",
   "short_name": "مكتب عبدالله",
-  "description": "مدير أعمالك ومساعدك الإداري",
+  "description": "مدير أعمالك ومساعدك الإداري لتنظيم الأهداف والمهام والمشاريع والمالية.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101827",
+  "background_color": "#0b1220",
   "theme_color": "#101827",
   "icons": [
     {

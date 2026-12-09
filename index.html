@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
+<meta name="description" content="مكتب عبدالله: مدير أعمالك ومساعدك الإداري لتنظيم الأهداف والمهام والمشاريع والمالية.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>مكتب عبدالله | مدير الأعمال</title>
 <style>
 :root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#26364c;--txt:#eef4fb;--muted:#9aabc0;--accent:#6ee7b7;--blue:#8bbcff;--red:#ff8f8f;--gold:#f5cf79}
@@ -24,12 +29,6 @@ footer{text-align:center;color:#71839a;font-size:11px;padding:15px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.heading h2{font-size:20px}.date{display:none}}
 @media(min-width:761px){main{padding-left:22px;padding-right:22px}}
 </style>
-  <meta name="theme-color" content="#101827">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="مكتب عبدالله">
-  <link rel="manifest" href="./manifest.json">
 </head>
 <body>
 <header>
@@ -82,6 +81,7 @@ footer{text-align:center;color:#71839a;font-size:11px;padding:15px}
   <div class="full"><label>لماذا هذا الهدف مهم؟</label><input id="goalWhy" placeholder="الدافع أو النتيجة التي تريد الوصول إليها"></div>
   <div class="full"><label>أول خطوة عملية</label><input id="goalStep" placeholder="ما أول خطوة قابلة للتنفيذ؟"></div>
  </div><button class="btn" style="margin-top:12px" onclick="addGoal()">إضافة الهدف</button></div>
+ <div class="panel" style="margin-top:14px"><div class="row"><h3>خطة مقترحة من المدير</h3><button class="btn secondary" onclick="buildSuggestedPlan()">اقترح لي خطة ومهام</button></div><p class="tiny">يحلل الأهداف والمهام والمشاريع المسجلة، ثم يقترح خطوات صغيرة قابلة للتنفيذ. الاقتراحات محلية وليست ذكاءً اصطناعيًا متصلًا.</p><div id="suggestedPlan" class="list"><div class="empty">اضغط «اقترح لي خطة ومهام» لبناء خطة أولية من أهدافك الحالية.</div></div></div>
  <div class="panel" style="margin-top:14px"><div class="row"><h3>ملخص الأهداف</h3><span class="pill" id="goalCount">0 أهداف</span></div><div id="goalList" class="list"></div></div>
 </section>
 
@@ -121,7 +121,7 @@ footer{text-align:center;color:#71839a;font-size:11px;padding:15px}
  <div class="panel" style="margin-top:14px"><h3>معلومات المكتب</h3><label>اسم صاحب المكتب</label><input id="ownerName" value="عبدالله" onchange="saveOwner()"><label>ملاحظات ثابتة للمدير</label><textarea id="profileNotes" placeholder="اكتب معلومات تريد أن تظهر للمساعد الإداري..."></textarea><button class="btn" style="margin-top:10px" onclick="saveProfile()">حفظ المعلومات</button></div>
  <div class="panel" style="margin-top:14px"><h3>مسح بيانات التطبيق</h3><p class="tiny">لا تستخدم هذا الخيار إلا بعد حفظ نسخة احتياطية.</p><button class="btn danger" onclick="clearAll()">مسح كل البيانات</button></div>
 </section>
-<footer>مكتب عبدالله • إصدار أولي تجريبي • بياناتك محلية على هذا الجهاز</footer>
+<footer>مكتب عبدالله • إصدار مطوّر • بياناتك محلية على هذا الجهاز</footer>
 </main>
 <script>
 const KEY='abdullah_office_v1';
@@ -176,10 +176,49 @@ function render(){
  $('eventList').innerHTML=db.events.length?db.events.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>`<div class="entry"><strong>${esc(e.title)}</strong><p>${esc(e.date)} ${esc(e.time||'')} • ${esc(e.note||'')}</p><button class="btn ghost" onclick="del('events',${e.id})">حذف</button></div>`).join(''):'<div class="empty">لا توجد مواعيد مسجلة.</div>';
 }
 function taskHTML(t){let late=t.date&&t.date<iso(today)&&!t.done;return `<div class="entry"><div class="row"><strong style="${t.done?'text-decoration:line-through;color:#91a49f':''}">${esc(t.title)}</strong><span class="pill ${t.done?'done':late?'late':''}">${t.done?'مكتملة':late?'متأخرة':esc(t.priority)}</span></div><p>${esc(t.cat)} • ${esc(t.date||'دون موعد')} ${t.note?'• '+esc(t.note):''}</p><div class="actions"><button class="btn secondary" onclick="toggleTask(${t.id})">${t.done?'إعادة فتح':'إنجاز المهمة'}</button><button class="btn ghost" onclick="del('tasks',${t.id})">حذف</button></div></div>`}
+function buildSuggestedPlan(){
+ const active=db.goals.filter(g=>!g.done);
+ const open=db.tasks.filter(t=>!t.done);
+ const suggestions=[];
+ const add=(title,cat,priority,note)=>{if(!open.some(t=>t.title.trim()===title))suggestions.push({title,cat,priority,note});};
+ // Prioritize overdue and high-priority existing work before adding more.
+ const overdue=open.filter(t=>t.date&&t.date<iso(today));
+ if(overdue.length)add('مراجعة المهام المتأخرة واختيار واحدة فقط للبدء','تنظيم شخصي','عالية','لا تحاول إنهاء كل المتأخرات مرة واحدة؛ اختر الأكثر أثرًا.');
+ if(active.some(g=>/عميل|فريلانس|دخل|بيع/i.test(g.title+' '+g.cat))){
+  add('اختيار أفضل مشروعين لعرضهما في معرض الأعمال','العمل الحر','عالية','اكتب لكل مشروع المشكلة التي يحلها والوظائف التي تعمل فعلًا.');
+  add('تجهيز وصف خدمة واضح مع سعر ونطاق تسليم','العمل الحر','متوسطة','حدد ما الذي سيستلمه العميل وما الذي لا يشمله السعر.');
+  add('إرسال عرض واحد مناسب لعميل محتمل','العمل الحر','متوسطة','خصص العرض لاحتياج العميل ولا ترسل رسالة عامة.');
+ }
+ if(active.some(g=>/برمج|تعلم|كود|html|css|javascript/i.test(g.title+' '+g.cat))){
+  add('مراجعة HTML ببناء جزء صغير من صفحة دون نسخ الحل كاملًا','التعلم والبرمجة','متوسطة','اكتب الهيكل بنفسك ثم قارن النتيجة.');
+  add('تعلم خاصية CSS واحدة وتطبيقها على مكتب عبدالله','التعلم والبرمجة','متوسطة','ابدأ بالتنسيق والمسافات والألوان ثم جرّب بنفسك.');
+  add('فهم وظيفة JavaScript واحدة مستخدمة في التطبيق','التعلم والبرمجة','منخفضة','ابدأ بدالة حفظ البيانات أو تغيير التبويب.');
+ }
+ if(active.some(g=>/معهد|دراس|نجاح|كلية/i.test(g.title+' '+g.cat))){
+  add('حصر المطلوب في مواد المعهد وتحديد أقرب تسليم أو اختبار','المعهد','عالية','ابدأ بالموعد الأقرب والجزء الذي لم تذاكره.');
+  add('جلسة مذاكرة قصيرة لمادة واحدة مع تلخيص صفحة','المعهد','متوسطة','جلسة قصيرة واقعية أفضل من خطة طويلة لا تناسب ضغط يومك.');
+ }
+ if(active.some(g=>/لابتوب|ادخار|استقرار|مال|فلوس/i.test(g.title+' '+g.cat))){
+  add('تسجيل مصروفات ودخل الأسبوع ومراجعة المتبقي','المالية','متوسطة','لا تخصم احتياجات الطعام والمواصلات والدراسة من حساب الادخار.');
+ }
+ if(!suggestions.length){
+  add('مراجعة أهدافك النشطة وتحديد أصغر خطوة لكل هدف','تنظيم شخصي','متوسطة','اجعل الخطوة قابلة للإنجاز في جلسة واحدة.');
+  add('تحديث حالة مشروع واحد وتحديد خطوته التالية','المشاريع','متوسطة','اكتب نتيجة واضحة بدل مهمة عامة.');
+ }
+ const focus=suggestions.slice(0,5);
+ const host=$('suggestedPlan');
+ host.innerHTML=focus.map((x,i)=>`<div class="entry"><div class="row"><strong>${i+1}. ${esc(x.title)}</strong><span class="pill">${esc(x.priority)}</span></div><p>${esc(x.cat)} • ${esc(x.note)}</p></div>`).join('')+`<button class="btn" onclick='applySuggestedPlan(${JSON.stringify(focus).replace(/</g,"\\u003c")})'>إضافة المهام المقترحة إلى قائمة المهام</button><p class="tiny">راجع المقترحات قبل إضافتها. لن تُضاف مهام مكررة موجودة بالفعل.</p>`;
+}
+function applySuggestedPlan(items){
+ let added=0;
+ items.forEach((x,i)=>{if(db.tasks.some(t=>t.title.trim()===x.title))return;db.tasks.unshift({id:Date.now()+i,title:x.title,cat:x.cat,priority:x.priority,date:'',note:x.note,done:false,created:Date.now()});added++;});
+ save();alert(added?`تمت إضافة ${added} مهام إلى قائمتك.`:'كل المقترحات موجودة بالفعل في قائمة مهامك.');go('tasks');
+}
 function assistantReply(q){
  let open=db.tasks.filter(t=>!t.done),late=open.filter(t=>t.date&&t.date<iso(today)),urgent=open.filter(t=>t.priority==='عالية'),inc=db.money.filter(x=>x.type==='in').reduce((a,x)=>a+x.amount,0),out=db.money.filter(x=>x.type==='out').reduce((a,x)=>a+x.amount,0);
  if(/راجع|وضعي|ملخص|تقرير/.test(q))return `مراجعة مكتبك:\n• مهام مفتوحة: ${open.length}\n• مهام متأخرة: ${late.length}\n• مهام أولوية عالية: ${urgent.length}\n• مشاريع مسجلة: ${db.projects.length}\n• دخل مسجل: ${fmt(inc)} جنيه\n• مصروفات مسجلة: ${fmt(out)} جنيه\n• صافي الحركات: ${fmt(inc-out)} جنيه\n\nتنبيه: الأرقام تعكس ما سجلته داخل البرنامج فقط، وليست بالضرورة وضعك المالي الكامل.`;
  if(/أهم|أولوية|أعمل|ابدأ/.test(q)){let t=[...open].sort((a,b)=>({عالية:0,متوسطة:1,منخفضة:2}[a.priority]-({عالية:0,متوسطة:1,منخفضة:2}[b.priority]))||(a.date||'9999').localeCompare(b.date||'9999'))[0];return t?`اقتراحي الحالي: ابدأ بمهمة «${t.title}».\nالسبب: أولويتها ${t.priority}${t.date?' وموعدها '+t.date:''}.\nقبل البدء، تأكد أنها لا تتعارض مع شغلك أو المعهد أو احتياجك للنوم. لو فيه ظرف أهم، غيّر الأولوية.`:'مفيش مهام مفتوحة مسجلة. أضف المهام الحقيقية الأول، وبعدها أقدر أرتبها.'}
+ if(/خطة|مهام مقترح|اقترح|اقترحي/.test(q)){return 'افتح قسم الأهداف واضغط «اقترح لي خطة ومهام». سأبني مقترحات من أهدافك والمهام المفتوحة المسجلة، ويمكنك مراجعتها قبل إضافتها.';}
  if(/مشروع|عميل|بيع/.test(q))return db.projects.length?'المشاريع المسجلة:\n'+db.projects.map(p=>`• ${p.name}: ${p.status} — الخطوة التالية: ${p.next||'غير محددة'}`).join('\n'):'لسه مفيش مشاريع مسجلة. أضف مشاريعك وحالة كل مشروع.';
  if(/فلوس|مال|دخل|مصروف/.test(q))return `حسب الحركات المسجلة: الدخل ${fmt(inc)} جنيه، المصروفات ${fmt(out)} جنيه، والصافي ${fmt(inc-out)} جنيه.\nسجّل الحركات الناقصة قبل اتخاذ قرار مالي.`;
  return 'أنا أقدر حاليًا أراجع بيانات المكتب المسجلة وأرتب المهام وأطلع ملخصات. جرّب «راجع وضعي» أو «إيه أهم حاجة أعملها؟» أو أضف مهامك ومشاريعك أولًا.\n\nملاحظة: هذه نسخة أولى بمساعد محلي ذي قواعد، وليست نموذج ذكاء اصطناعي متصلًا بعد.';
@@ -195,16 +234,6 @@ function saveProfile(){db.profile.owner=$('ownerName').value;db.profile.notes=$(
 function clearAll(){if(!confirm('تحذير: سيتم حذف كل البيانات نهائيًا من هذا المتصفح. هل أنت متأكد؟'))return;localStorage.removeItem(KEY);location.reload()}
 $('ownerName').value=db.profile.owner||'عبدالله';$('profileNotes').value=db.profile.notes||'';
 render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(err=>console.warn('Service worker registration failed',err)));}
 </script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
-      console.error("تعذر تسجيل Service Worker:", error);
-    });
-  });
-}
-</script>
-
 </body></html>
